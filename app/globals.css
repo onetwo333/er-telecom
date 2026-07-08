@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* next-themes ставит класс .dark / .light на <html>. Тёмная — база. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============ ДИЗАЙН-ТОКЕНЫ (Tailwind v4) ============ */
+@theme inline {
+  --color-base: var(--base);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+
+  --radius-xl2: 1.25rem;
+}
+
+/* ---- Тёмная тема (база): «Оптоволоконный свет» ---- */
+:root,
+.dark {
+  --base: #070a12;
+  --surface: #0e1524;
+  --surface-2: #141c2e;
+  --line: rgba(255, 255, 255, 0.08);
+  --primary: #22d3ee; /* fiber cyan */
+  --secondary: #5b7cfa; /* electric indigo */
+  --accent: #fbbf24; /* signal amber */
+  --accent-2: #fb923c; /* warm orange */
+  --success: #34d399;
+  --danger: #fb7185;
+  --text: #eaf0fa;
+  --muted: #94a3b8;
+
+  --glow: rgba(34, 211, 238, 0.35);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+/* ---- Светлая тема: не инверсия, а отдельная проработка ---- */
+.light {
+  --base: #f3f6fc;
+  --surface: #ffffff;
+  --surface-2: #eef2fa;
+  --line: rgba(15, 23, 42, 0.1);
+  --primary: #0891b2; /* темнее cyan для контраста на белом */
+  --secondary: #4f6bea;
+  --accent: #d97706;
+  --accent-2: #ea580c; /* warm orange */
+  --success: #059669;
+  --danger: #e11d48;
+  --text: #0b1220;
+  --muted: #566179;
+
+  --glow: rgba(8, 145, 178, 0.18);
+  --grid-line: rgba(15, 23, 42, 0.05);
+  color-scheme: light;
+}
+
+/* ============ БАЗА ============ */
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Плавное переключение тёмная ↔ светлая (только цветовые свойства, transform не трогаем) */
+@media (prefers-reduced-motion: no-preference) {
+  *,
+  ::before,
+  ::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow;
+    transition-duration: 320ms;
+    transition-timing-function: ease;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--text);
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 30%, var(--surface-2));
+  border-radius: 999px;
+  border: 2px solid var(--base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--primary) 55%, var(--surface-2));
+}
+
+/* ============ УТИЛИТЫ / КОМПОНЕНТНЫЕ КЛАССЫ ============ */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 16px color-mix(in srgb, var(--primary) 22%, transparent));
+  }
+
+  /* Мягкие сияния для фокусных точек */
+  .glow-primary {
+    box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  .glow-accent {
+    box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .text-glow-accent {
+    text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .card {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl2);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .glow {
+    box-shadow: 0 0 0 1px var(--line), 0 20px 60px -20px var(--glow);
+  }
+
+  /* Тонированная полоса-секция для ритма страницы */
+  .band {
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+  }
+  .band-line {
+    border-top: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+}
+
+/* Анимации */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes pulse-op {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 60px 60px; }
+}
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes wave-move {
+  0% { transform: translateX(-50%) skewX(-6deg); }
+  100% { transform: translateX(50%) skewX(-6deg); }
+}
