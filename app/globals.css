@@ -91,15 +91,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Плавное переключение тёмная ↔ светлая (только цветовые свойства, transform не трогаем) */
-@media (prefers-reduced-motion: no-preference) {
-  *,
-  ::before,
-  ::after {
-    transition-property: background-color, border-color, color, fill, stroke,
-      box-shadow;
-    transition-duration: 320ms;
-    transition-timing-function: ease;
+/* Плавное переключение тёмная ↔ светлая. В @layer base — чтобы утилиты Tailwind
+   (transition-transform / transition-all) могли переопределять его и hover был плавным. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    ::before,
+    ::after {
+      transition-property: background-color, border-color, color, fill, stroke,
+        box-shadow;
+      transition-duration: 320ms;
+      transition-timing-function: ease;
+    }
   }
 }
 

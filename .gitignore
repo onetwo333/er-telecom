@@ -51,3 +51,11 @@ CLAUDE.md
 /research/
 /presentation/
 .DS_Store
+
+# Личные заметки — не для GitHub
+/PROJECT-JOURNEY.md
+/SITE-GUIDE.md
+/_context/
+/_tools/
+/_notes/
+/_review/

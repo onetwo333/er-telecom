@@ -14,7 +14,11 @@ export function Nav() {
   const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      // В самом верху страницы (в hero) ни один пункт не должен быть активным
+      if (window.scrollY < window.innerHeight * 0.5) setActive("");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
