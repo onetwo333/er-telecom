@@ -54,6 +54,7 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
           themes={["light", "dark"]}
+          disableTransitionOnChange
         >
           {children}
         </ThemeProvider>

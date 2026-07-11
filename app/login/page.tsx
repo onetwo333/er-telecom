@@ -222,7 +222,10 @@ export default function LoginPage() {
 
                 <p className="text-center text-xs text-muted">
                   Нет доступа?{" "}
-                  <a href="#" className="font-medium text-text hover:text-primary">
+                  <a
+                    href="#"
+                    className="font-medium text-text transition-colors hover:text-primary"
+                  >
                     Запросить у администратора
                   </a>
                 </p>
