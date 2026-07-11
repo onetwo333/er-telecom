@@ -224,3 +224,16 @@ body {
   0% { transform: translateX(-50%) skewX(-6deg); }
   100% { transform: translateX(50%) skewX(-6deg); }
 }
+
+/* Фон-сеть: анимации управляются классами, чтобы ставить на паузу за экраном
+   (класс .network-paused вешается на <svg>, когда фон вне viewport). */
+.dash-line {
+  animation: dash-flow 11s linear infinite;
+}
+.pulse-hub {
+  animation: pulse-op 4s ease-in-out infinite;
+}
+.network-paused .dash-line,
+.network-paused .pulse-hub {
+  animation-play-state: paused;
+}

@@ -2,27 +2,33 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
 import { Menu, X, Waypoints } from "lucide-react";
 import { NAV_ITEMS, SITE } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Nav() {
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress, scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
 
+  // Начальное состояние (useMotionValueEvent срабатывает только на изменение)
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 16);
-      // В самом верху страницы (в hero) ни один пункт не должен быть активным
-      if (window.scrollY < window.innerHeight * 0.5) setActive("");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setScrolled(window.scrollY > 16);
   }, []);
+
+  // Переиспользуем scroll-трекер Framer вместо отдельного window-слушателя
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 16);
+    // В самом верху страницы (в hero) ни один пункт не должен быть активным
+    if (latest < window.innerHeight * 0.5) setActive("");
+  });
 
   // Scroll-spy: подсветка активной секции
   useEffect(() => {
